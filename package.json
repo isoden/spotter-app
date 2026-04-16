@@ -1,0 +1,70 @@
+{
+  "name": "mirroring-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Spotter — use your phone as a form-check mirror on your PC over local Wi-Fi (WebRTC).",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "npm run build:css && tsx src/server.tsx",
+    "dev": "npm run build:css && tsx watch src/server.tsx",
+    "typecheck": "tsc --noEmit",
+    "build:css": "tailwindcss -i src/styles/input.css -o public/style.css --minify",
+    "build:css:watch": "tailwindcss -i src/styles/input.css -o public/style.css --watch",
+    "build:server": "esbuild src/server.tsx --bundle --platform=node --format=cjs --outfile=dist/server.cjs --external:electron",
+    "electron": "npm run build:css && npm run build:server && electron .",
+    "pack": "npm run build:css && npm run build:server && electron-builder --dir -m --config.mac.identity=null && codesign --sign - --deep --force 'release/mac-arm64/Spotter.app'"
+  },
+  "build": {
+    "appId": "dev.isoden.spotter",
+    "productName": "Spotter",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "dist/**/*",
+      "public/**/*",
+      "node_modules/htmx.org/dist/htmx.min.js",
+      "node_modules/lucide-static/icons/*.svg",
+      "package.json",
+      "!src/**/*",
+      "!certs/**/*",
+      "!release/**/*"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.utilities",
+      "identity": null
+    },
+    "asarUnpack": [
+      "node_modules/htmx.org/**"
+    ]
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "@hono/node-ws": "^1.1.1",
+    "hono": "^4.6.14",
+    "htmx.org": "^2.0.4",
+    "qrcode": "^1.5.4",
+    "selfsigned": "^2.4.1",
+    "lucide-static": "^1.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/qrcode": "^1.5.5",
+    "electron": "^41.2.1",
+    "electron-builder": "^26.8.1",
+    "esbuild": "^0.28.0",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

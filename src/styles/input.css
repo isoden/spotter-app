@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply m-0 p-0 bg-bg text-white font-sans h-full;
+  }
+}
+
+@layer components {
+  /* トップバーのアイコンボタン */
+  .icon-btn {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1.5
+           bg-[#21262d] text-white border border-bd rounded-lg
+           text-[13px] cursor-pointer select-none
+           transition-colors;
+  }
+  .icon-btn:hover {
+    @apply bg-bd border-[#484f58];
+  }
+  .icon-btn:active {
+    @apply translate-y-px;
+  }
+  .icon-btn.active {
+    @apply bg-accent/20 border-accent text-accent;
+  }
+
+  /* ステータスバッジ */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1
+           rounded-full border text-[13px]
+           bg-[#21262d] border-bd;
+  }
+  .badge .dot {
+    @apply inline-block w-2 h-2 rounded-full;
+  }
+  .badge-ok   { @apply border-ok text-ok; }
+  .badge-wait { @apply border-warn text-warn; }
+}
